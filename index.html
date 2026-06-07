@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Йо</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="intro-stack">
+    <div class="intro-date">8 июня 2025</div>
+    <div class="intro-bubble">Йо<span class="cursor"></span></div>
+    <div class="intro-enter">
+      <div class="intro-hint">год назад</div>
+      <button class="btn-enter" id="btnEnter">открыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="screen" id="screen-main">
+
+  <!-- NAV ARROWS -->
+  <button class="nav-arrow nav-arrow-left" id="navLeft">
+    <span class="arrow-icon" id="navLeftIcon">✦</span>
+    <span class="arrow-label" id="navLeftLabel">назад</span>
+  </button>
+  <button class="nav-arrow nav-arrow-right" id="navRight">
+    <span class="arrow-icon" id="navRightIcon">🌱</span>
+    <span class="arrow-label" id="navRightLabel">в сад</span>
+  </button>
+
+  <!-- TOP NAV (letter tab appears after unlock) -->
+  <div class="top-nav" id="topNav">
+    <div class="top-nav-dots" id="topNavDots"></div>
+    <button class="letter-tab" id="letterTab" style="display:none">✉ письмо</button>
+  </div>
+
+  <!-- SCREENS CONTAINER -->
+  <div class="game-screens" id="gameScreens">
+
+    <!-- SCREEN 0: STARS -->
+    <div class="game-screen" id="gs-stars">
+      <canvas id="starsCanvas"></canvas>
+      <div class="game-hint" id="starsHint">
+        <div class="game-hint-item">
+          <span class="game-hint-icon">✦</span>
+          <span>собирай звёздные семена — нажимай на звёзды</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: GARDEN -->
+    <div class="game-screen" id="gs-garden">
+      <canvas id="gardenCanvas"></canvas>
+      <div class="garden-hint-bar" id="gardenHintBar">
+        <div class="game-hint-item" id="hintSeed">
+          <span class="game-hint-icon">🌱</span>
+          <span>нажми на землю и посади семена</span>
+        </div>
+        <div class="game-hint-item" id="hintWater">
+          <span class="game-hint-icon">🌧️</span>
+          <span>выбери тучку, нажми на цветочек и полей его</span>
+        </div>
+        <div class="game-hint-item" id="hintSickle">
+          <span class="game-hint-icon">🌙</span>
+          <span>выбери серп, нажми на цветочек и собери его</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: BOUQUET -->
+    <div class="game-screen" id="gs-bouquet">
+      <canvas id="bouquetCanvas"></canvas>
+    </div>
+
+  </div>
+
+  <!-- TRANSITION OVERLAY for sun/moon animation -->
+  <canvas class="transition-canvas" id="transCanvas"></canvas>
+
+<!-- LETTER PANEL -->
+<div class="letter-panel" id="letterPanel">
+  <div class="letter-panel-inner">
+    <div class="letter-body">
+      <p>Вика,</p>
+      <p>это был самый обычный день. Ленивое воскресенье, из тех, когда хочется никуда не выходить. И я не хотел.</p>
+      <p>Когда я тебя увидел — даже не поздоровался. Не знаю почему. А потом и в магазин идти с тобой не захотел.</p>
+      <p>А потом мы пошли за тортиком. И что-то пошло не так... ну, в хорошем смысле. Разговор завязался сам собой, местами неловкий, осторожный, но тёплый.</p>
+      <p>И где-то на середине пути я поймал себя на мысли, что не хочу, чтобы он заканчивался.</p>
+      <p>А дальше был вечер, пустые улицы, одинокая остановка и мягкий свет фонарей. Город засыпал, а внутри — наоборот.</p>
+      <p>Прошёл год. Я до сих пор не нашёл слов, чтобы описать, насколько сильно ты для меня важна, поэтому продолжаю пробовать каждый день.</p>
+      <p>Спасибо, что ты есть.</p>
+      <p><em>Я люблю тебя, родная ❤️</em></p>
+    </div>
+    <div class="letter-sign">— Паша, 8 июня 2026</div>
+    <button class="btn-close-letter" id="btnCloseLetter">← вернуться</button>
+  </div>
+</div>
+
+<!-- FIRST BOUQUET LETTER OVERLAY -->
+<div class="first-letter-overlay" id="firstLetterOverlay">
+  <div class="first-letter-inner">
+    <div class="first-letter-emoji">💌</div>
+    <div class="first-letter-text">
+      <p>Вика,</p>
+      <p>это был самый обычный день. Ленивое воскресенье, из тех, когда хочется никуда не выходить. И я не хотел.</p>
+      <p>Когда я тебя увидел — даже не поздоровался. Не знаю почему. А потом и в магазин идти с тобой не захотел.</p>
+      <p>А потом мы пошли за тортиком. И что-то пошло не так... ну, в хорошем смысле. Разговор завязался сам собой, местами неловкий, осторожный, но тёплый.</p>
+      <p>И где-то на середине пути я поймал себя на мысли, что не хочу, чтобы он заканчивался.</p>
+      <p>А дальше был вечер, пустые улицы, одинокая остановка и мягкий свет фонарей. Город засыпал, а внутри — наоборот.</p>
+      <p>Прошёл год. Я до сих пор не нашёл слов, чтобы описать, насколько сильно ты для меня важна, поэтому продолжаю пробовать каждый день.</p>
+      <p>Спасибо, что ты есть.</p>
+      <p><em>Я люблю тебя, родная ❤️</em></p>
+      <p>— Паша, 8 июня 2026</p>
+    </div>
+    <button class="btn-close-first-letter" id="btnCloseFirstLetter">продолжить →</button>
+  </div>
+</div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
